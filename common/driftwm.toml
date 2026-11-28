@@ -38,10 +38,11 @@ type = "none"
 "mod" = "exec vicinae toggle"
 "mod+s" = "exec handy --toggle-transcription"
 "mod+v" = "exec vicinae vicinae://launch/clipboard/history"
-"mod+e" = "exec dolphin"
+"mod+e" = "exec sigma-file-manager || dolphin"
 "mod+t" = "exec kitty"
 
-"shift+print" = "spawn grim -g \"$(slurp -d)\" - | wl-copy"
+"print" = "spawn grim - | tee \"$HOME/Pictures/Screenshots/$(date +%Y-%m-%d-%H-%M-%S).png\" | wl-copy"
+"shift+print" = "spawn grim -g \"$(slurp -d)\" - | tee \"$HOME/Pictures/Screenshots/$(date +%Y-%m-%d-%H-%M-%S).png\" | wl-copy"
 
 [zoom]
 reset_on_new_window = false
