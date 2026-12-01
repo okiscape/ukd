@@ -137,16 +137,28 @@ install_configs() {
         link_config "$REPO_DIR/common/cursor/statusline.sh" "$HOME/.cursor/statusline.sh"
         chmod +x "$HOME/.cursor/statusline.sh"
 
-        CURSOR_CFG="$HOME/.cursor/cli-config.json"
         CURSOR_TMPL="$REPO_DIR/common/cursor/cli-config.json"
-        if [ -f "$CURSOR_CFG" ] && [ ! -L "$CURSOR_CFG" ]; then
+        merge_cursor_statusline() {
+            cfg="$1"
+            [ -f "$cfg" ] || return 0
             TMP=$(mktemp)
-            jq --slurpfile tmpl "$CURSOR_TMPL" '.statusLine = $tmpl[0].statusLine' "$CURSOR_CFG" > "$TMP"
-            mv "$TMP" "$CURSOR_CFG"
-            echo "  > cursor cli-config statusLine updated"
+            jq --slurpfile tmpl "$CURSOR_TMPL" '.statusLine = $tmpl[0].statusLine' "$cfg" > "$TMP"
+            mv "$TMP" "$cfg"
+        }
+
+        CURSOR_CFG="$HOME/.cursor/cli-config.json"
+        if [ -f "$CURSOR_CFG" ] && [ ! -L "$CURSOR_CFG" ]; then
+            merge_cursor_statusline "$CURSOR_CFG"
+            echo "  > cursor cli-config statusLine updated (~/.cursor)"
         else
             link_config "$CURSOR_TMPL" "$CURSOR_CFG"
-            echo "  > cursor cli-config linked"
+            echo "  > cursor cli-config linked (~/.cursor)"
+        fi
+
+        XDG_CURSOR_CFG="${XDG_CONFIG_HOME:-$HOME/.config}/cursor/cli-config.json"
+        if [ -f "$XDG_CURSOR_CFG" ]; then
+            merge_cursor_statusline "$XDG_CURSOR_CFG"
+            echo "  > cursor cli-config statusLine updated (XDG)"
         fi
     fi
 
