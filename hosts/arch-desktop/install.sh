@@ -131,6 +131,25 @@ install_configs() {
         echo "  > fastfetch configs linked"
     fi
 
+    # cursor (CLI agent + status line)
+    if ! ukd_is_ignored "cursor" && [ -d "$REPO_DIR/common/cursor" ]; then
+        mkdir -p "$HOME/.cursor"
+        link_config "$REPO_DIR/common/cursor/statusline.sh" "$HOME/.cursor/statusline.sh"
+        chmod +x "$HOME/.cursor/statusline.sh"
+
+        CURSOR_CFG="$HOME/.cursor/cli-config.json"
+        CURSOR_TMPL="$REPO_DIR/common/cursor/cli-config.json"
+        if [ -f "$CURSOR_CFG" ] && [ ! -L "$CURSOR_CFG" ]; then
+            TMP=$(mktemp)
+            jq --slurpfile tmpl "$CURSOR_TMPL" '.statusLine = $tmpl[0].statusLine' "$CURSOR_CFG" > "$TMP"
+            mv "$TMP" "$CURSOR_CFG"
+            echo "  > cursor cli-config statusLine updated"
+        else
+            link_config "$CURSOR_TMPL" "$CURSOR_CFG"
+            echo "  > cursor cli-config linked"
+        fi
+    fi
+
     # grub theme
     if ! ukd_is_ignored "grub" && [ -d "$REPO_DIR/common/grub-theme" ] && confirm " ? install grub theme?"; then
         sudo cp -r "$REPO_DIR/common/grub-theme" /boot/grub/themes/ukd

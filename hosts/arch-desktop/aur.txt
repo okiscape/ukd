@@ -18,6 +18,7 @@ zed
 wakatime
 vscodium-bin
 opencode
+cursor-cli
 ollama
 
 localsend-bin
