@@ -39,6 +39,16 @@ install_system_config() {
         sudo systemd-tmpfiles --create /etc/tmpfiles.d/ukd-konawalls.conf
         echo "  > wallpapers tmpfiles rules applied"
     fi
+
+    if ! ukd_is_ignored "lightdm" && [ -f "$CUR_DIR/system/wayland-sessions/driftwm.desktop" ]; then
+        sudo install -Dm644 "$CUR_DIR/system/wayland-sessions/driftwm.desktop" \
+            /usr/local/share/wayland-sessions/driftwm.desktop
+        if ! grep -q '^sessions-directory=.*/usr/local/share/wayland-sessions' /etc/lightdm/lightdm.conf 2>/dev/null; then
+            sudo sed -i 's|^#sessions-directory=.*|sessions-directory=/usr/local/share/wayland-sessions:/usr/share/lightdm/sessions:/usr/share/xsessions:/usr/share/wayland-sessions|' \
+                /etc/lightdm/lightdm.conf
+        fi
+        echo "  > lightdm driftwm (uwsm) session installed"
+    fi
 }
 
 install_repo_packages() {

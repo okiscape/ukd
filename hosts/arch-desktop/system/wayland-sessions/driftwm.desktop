@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=driftwm
+Comment=A trackpad-first infinite canvas Wayland compositor (UWSM)
+Exec=uwsm start -- driftwm
+TryExec=uwsm
+Type=Application
+DesktopNames=driftwm

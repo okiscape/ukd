@@ -8,6 +8,9 @@ autostart = [
 window_placement = "cursor"
 focus_follows_mouse = true
 
+[xwayland]
+path = "/usr/bin/xwayland-satellite"
+
 [env]
 QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
 GTK_USE_PORTAL = "1"
