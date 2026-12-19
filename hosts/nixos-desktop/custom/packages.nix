@@ -26,6 +26,9 @@ in
   networking.firewall.checkReversePath = "loose";
   networking.firewall.allowedUDPPorts = [  ];
 
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+
   environment.systemPackages = [
     # base
     pkgs.git pkgs.curl pkgs.vim pkgs.tmux pkgs.nixd

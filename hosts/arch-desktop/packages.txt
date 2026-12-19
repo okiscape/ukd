@@ -72,7 +72,6 @@ arp-scan
 # nicotine-plus
 qbittorrent
 filelight
-dolphin
 gparted
 yazi
 ffmpeg

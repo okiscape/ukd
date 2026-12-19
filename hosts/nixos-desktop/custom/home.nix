@@ -40,7 +40,8 @@ in
 
     # data
     pkgs.nicotine-plus pkgs.qbittorrent pkgs.kdePackages.filelight
-    pkgs.kdePackages.dolphin pkgs.gparted pkgs.yazi pkgs.ffmpeg
+    inputs.strata.packages.${pkgs.stdenv.hostPlatform.system}.default
+    pkgs.gparted pkgs.yazi pkgs.ffmpeg
     pkgs.yt-dlp pkgs.mpv pkgs.localsend pkgs.sqlite
     pkgs.postgresql pkgs.duf
 

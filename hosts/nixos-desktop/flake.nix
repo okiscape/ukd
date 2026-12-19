@@ -13,6 +13,8 @@
 
     konawalls.url = "github:okiscape/konawalls";
     konawalls.inputs.nixpkgs.follows = "nixpkgs";
+
+    strata.url = "github:lgse/strata";
   };
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
     nixosConfigurations.atom-nixos = nixpkgs.lib.nixosSystem {
