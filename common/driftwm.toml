@@ -10,6 +10,8 @@ focus_follows_mouse = true
 
 [env]
 QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+GTK_USE_PORTAL = "1"
+QT_QPA_PLATFORMTHEME = "xdgdesktopportal"
 
 [decorations]
 default_mode = "none"

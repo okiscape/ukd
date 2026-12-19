@@ -100,6 +100,8 @@ install_configs() {
     # hellwal
     if ! ukd_is_ignored "hellwal" && [ -d "$REPO_DIR/common/hellwal" ]; then
         link_dir "$REPO_DIR/common/hellwal" "$CONFIG_DIR/hellwal/templates"
+        mkdir -p "$CONFIG_DIR/strata/themes"
+        ln -sf "$HOME/.cache/hellwal/strata.toml" "$CONFIG_DIR/strata/themes/hellwal.toml"
         echo "  > hellwal config linked"
     fi
 
