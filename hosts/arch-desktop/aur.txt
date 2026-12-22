@@ -22,5 +22,6 @@ cursor-cli
 ollama
 
 localsend-bin
+hyperbox-bin
 strata-bin
 otf-geist-mono-nerd

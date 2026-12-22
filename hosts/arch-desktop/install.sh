@@ -11,6 +11,15 @@ REPO_DIR="$(cd "$CUR_DIR/../.." && pwd)"
 . "$REPO_DIR/scripts/lib/ignore.sh"
 . "$REPO_DIR/scripts/lib/link.sh"
 
+UKD_SKIP_PACKAGES=${UKD_SKIP_PACKAGES:-0}
+for arg in "$@"; do
+    case "$arg" in
+        --skip-packages)
+            UKD_SKIP_PACKAGES=1
+            ;;
+    esac
+done
+
 ukd_ignore_load "$REPO_DIR/.ukdignore" || exit 1
 
 install_system_config() {
@@ -185,8 +194,12 @@ install_configs() {
     fi
 }
 
-install_repo_packages
-install_aur_packages
+if [ "$UKD_SKIP_PACKAGES" = 1 ]; then
+    echo " > skipping package installation (--skip-packages)"
+else
+    install_repo_packages
+    install_aur_packages
+fi
 install_configs
 install_system_config
 

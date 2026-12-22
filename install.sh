@@ -15,6 +15,26 @@ echo '
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+UKD_SKIP_PACKAGES=0
+for arg in "$@"; do
+    case "$arg" in
+        --skip-packages)
+            UKD_SKIP_PACKAGES=1
+            ;;
+        -h|--help)
+            echo "usage: ./install.sh [--skip-packages]"
+            echo ""
+            echo "  --skip-packages   link configs only; do not run pacman/paru"
+            exit 0
+            ;;
+        *)
+            echo " ! unknown option: $arg (try --help)" >&2
+            exit 1
+            ;;
+    esac
+done
+export UKD_SKIP_PACKAGES
+
 detect_distro() {
     if [ -f /etc/os-release ]; then
         . /etc/os-release
