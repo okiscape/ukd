@@ -17,7 +17,7 @@
 clone the repository and run the setup script:
 
 ```bash
-git clone [https://github.com/username/ukd.git](https://github.com/username/ukd.git)
+git clone https://github.com/okiscape/ukd.git
 cd ukd
 chmod +x install.sh
 ./install.sh
